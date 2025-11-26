@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+	<link rel="stylesheet" href="style.css">
+    <title>la nef - Factures & Abonnements</title>
+	<link rel="shortcut icon" href="image/Logo-nef-signature-mail-1.png">
+	<style>
+		.table-data {
+			width: 100%;
+			margin-top: 20px;
+			border-collapse: collapse;
+		}
+		.table-data th, .table-data td {
+			padding: 12px;
+			border: 1px solid #ddd;
+			text-align: left;
+		}
+		.table-data th {
+			background-color: #f2f2f2;
+		}
+		.status {
+			padding: 6px 10px;
+			border-radius: 6px;
+			font-weight: bold;
+			font-size: 13px;
+		}
+		.completed { background-color: #4CAF50; color: white; }
+		.pending   { background-color: #FFC107; color: black; }
+		.overdue   { background-color: #F44336; color: white; }
+        #sidebar.hide { width: 60px; }
+		#sidebar.hide .text { display: none; }
+	</style>
+    <script>
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+<body>
+
+	<!-- BARRE LATÉRALE -->
+	<section id="sidebar">
+		<a href="#" class="brand">
+            <i class='bx bx-bank'></i>
+            <img src="image/Logo-nef-signature-mail-1.png" alt="TowneBank" style="height: 30px; margin-left: 5px;">
+        </a>
+		<ul class="side-menu top">
+			<li><a href="dashboard.html"><i class='bx bxs-dashboard'></i><span class="text">Tableau de bord</span></a></li>
+			<li><a href="comptes.html"><i class='bx bx-wallet'></i><span class="text">Mes comptes</span></a></li>
+			<li><a href="virements.html"><i class='bx bx-transfer'></i><span class="text">Virements</span></a></li>
+			<li class="active"><a href="factures.html"><i class='bx bx-receipt'></i><span class="text">Factures & Abonnements</span></a></li>
+		</ul>
+		<ul class="side-menu">
+			<li><a href="parametre.html"><i class='bx bxs-cog'></i><span class="text">Paramètres</span></a></li>
+			<li><a href="#" class="logout"><i class='bx bxs-log-out-circle'></i><span class="text">Déconnexion</span></a></li>
+		</ul>
+	</section>
+
+	<!-- CONTENU PRINCIPAL -->
+	<section id="content">
+		<nav><i class='bx bx-menu'></i></nav>
+		
+		<main>
+			<div class="head-title">
+				<div class="left"><h1>Factures & Abonnements</h1></div>
+			</div>
+
+			<div class="table-data">
+				<div class="order">
+					<div class="head"><h3>Historique des paiements et prélèvements</h3></div>
+					<table>
+						<thead>
+							<tr>
+								<th>Service / Facture</th>
+								<th>Date</th>
+								<th>Montant</th>
+								<th>Statut</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr><td>Netflix</td><td>28.03.2025</td><td>17,99 €</td><td><span class="status completed">Payé</span></td></tr>
+							<tr><td>Free Mobile</td><td>27.03.2025</td><td>19,99 €</td><td><span class="status pending">En attente</span></td></tr>
+							<tr><td>Canal+</td><td>26.03.2025</td><td>39,99 €</td><td><span class="status overdue">En retard</span></td></tr>
+							<tr><td>Spotify Premium</td><td>25.03.2025</td><td>10,99 €</td><td><span class="status completed">Payé</span></td></tr>
+							<tr><td>Amazon Prime</td><td>24.03.2025</td><td>6,99 €</td><td><span class="status pending">En attente</span></td></tr>
+							<tr><td>Disney+</td><td>23.03.2025</td><td>11,99 €</td><td><span class="status overdue">En retard</span></td></tr>
+							<tr><td>SFR Box Internet</td><td>22.03.2025</td><td>44,99 €</td><td><span class="status completed">Payé</span></td></tr>
+							<tr><td>EDF Électricité</td><td>21.03.2025</td><td>138,40 €</td><td><span class="status pending">En attente</span></td></tr>
+							<tr><td>Eau du robinet (VEOLIA)</td><td>20.03.2025</td><td>72,15 €</td><td><span class="status overdue">En retard</span></td></tr>
+							<tr><td>Orange Fibre</td><td>19.03.2025</td><td>49,99 €</td><td><span class="status completed">Payé</span></td></tr>
+							<tr><td>Bouygues Telecom</td><td>18.03.2025</td><td>35,99 €</td><td><span class="status pending">En attente</span></td></tr>
+							<tr><td>Apple One</td><td>17.03.2025</td><td>34,95 €</td><td><span class="status completed">Payé</span></td></tr>
+							<tr><td>YouTube Premium</td><td>16.03.2025</td><td>13,99 €</td><td><span class="status overdue">En retard</span></td></tr>
+							<tr><td>Salto</td><td>15.03.2025</td><td>9,99 €</td><td><span class="status completed">Payé</span></td></tr>
+							<tr><td>OCS</td><td>14.03.2025</td><td>11,99 €</td><td><span class="status pending">En attente</span></td></tr>
+							<tr><td>Engie Gaz</td><td>13.03.2025</td><td>98,50 €</td><td><span class="status completed">Payé</span></td></tr>
+							<tr><td>Impôts locaux</td><td>12.03.2025</td><td>342,00 €</td><td><span class="status pending">En attente</span></td></tr>
+							<tr><td>Assurance habitation MMA</td><td>10.03.2025</td><td>67,80 €</td><td><span class="status overdue">En retard</span></td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</main>
+	</section>
+
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			const menuBar = document.querySelector('#content nav .bx.bx-menu');
+			const sidebar = document.getElementById('sidebar');
+			if (menuBar && sidebar) {
+				menuBar.addEventListener('click', function () {
+					sidebar.classList.toggle('hide');
+				});
+			}
+		});
+
+		document.querySelector('.logout').addEventListener('click', function(e) {
+			e.preventDefault();
+			localStorage.removeItem("isLoggedIn");
+			window.location.href = "index.html";
+		});
+	</script>
+</body>
+</html>

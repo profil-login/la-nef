@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>la nef - Virements</title>
+    <link rel="shortcut icon" href="image/Logo-nef-signature-mail-1.png">    
+    <style>
+        #sidebar.hide {
+            width: 60px;
+        }
+        #sidebar.hide .text {
+            display: none;
+        }
+        .transfer-form {
+            max-width: 420px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        .transfer-form h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #0C6980;
+        }
+        .transfer-form label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+        .transfer-form input, .transfer-form select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        .transfer-form button {
+            width: 100%;
+            padding: 14px;
+            background: #0C6980;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .transfer-form button:hover {
+            background: #09596d;
+        }
+    </style>
+    <script>
+        // Vérification de connexion
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+<body>
+    <!-- BARRE LATÉRALE -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <i class='bx bx-bank'></i>
+            <img src="image/Logo-nef-signature-mail-1.png" alt="TowneBank" style="height: 30px; margin-left: 5px;">
+        </a>
+        <ul class="side-menu top">
+            <li>
+                <a href="dashboard.html">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Tableau de bord</span>
+                </a>
+            </li>
+            <li>
+                <a href="comptes.html">
+                    <i class='bx bx-wallet'></i>
+                    <span class="text">Mes comptes</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="virements.html">
+                    <i class='bx bx-transfer'></i>
+                    <span class="text">Virements</span>
+                </a>
+            </li>
+            <li>
+                <a href="factures.html">
+                    <i class='bx bx-receipt'></i>
+                    <span class="text">Factures & Abonnements</span>
+                </a>
+            </li>
+        </ul>
+        <ul class="side-menu">
+            <li>
+                <a href="parametre.html">
+                    <i class='bx bxs-cog'></i>
+                    <span class="text">Paramètres</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">Déconnexion</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <!-- CONTENU PRINCIPAL -->
+    <section id="content">
+        <nav>
+            <i class='bx bx-menu'></i>
+        </nav>
+
+        <main>
+            <div class="head-title">
+                <div class="left">
+                    <h1>Virements</h1>
+                </div>
+            </div>
+
+            <div class="transfer-form">
+                <h2>Effectuer un virement</h2>
+                <form id="transferForm">
+                    <label for="account">Compte source</label>
+                    <select id="account" required>
+                        <option value="courant">Compte courant - 275 600 €</option>
+                        <option value="epargne">Compte épargne A - 165 360 €</option>
+                        <option value="investissement">Compte d'investissement - 110 240 €</option>
+                    </select>
+
+                    <label for="recipient">Bénéficiaire</label>
+                    <input type="text" id="recipient" placeholder="Nom du bénéficiaire" required>
+
+                    <label for="iban">IBAN</label>
+                    <input type="text" id="iban" placeholder="FR76 3000 6000 0112 3456 7890 189" required>
+
+                    <label for="bic">BIC / SWIFT</label>
+                    <input type="text" id="bic" placeholder="Ex : BNPAFRPPXXX" required>
+
+                    <label for="amount">Montant (€)</label>
+                    <input type="number" step="0.01" min="0.01" id="amount" placeholder="0,00" required>
+
+                    <button type="submit">Confirmer le virement</button>
+                </form>
+            </div>
+        </main>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Menu burger
+            const menuBar = document.querySelector('#content nav .bx.bx-menu');
+            const sidebar = document.getElementById('sidebar');
+
+            if (menuBar && sidebar) {
+                menuBar.addEventListener('click', function () {
+                    sidebar.classList.toggle('hide');
+                });
+            }
+
+            // Bloquer le virement + SweetAlert en français
+            document.getElementById("transferForm").addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Compte verrouillé',
+                    text: 'Votre compte est temporairement bloqué pour des raisons de sécurité. Les virements sont actuellement impossibles.',
+                    confirmButtonText: 'Compris',
+                    confirmButtonColor: '#0C6980'
+                });
+            });
+        });
+
+        // Déconnexion
+        document.querySelector('.logout').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.removeItem("isLoggedIn");
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+</html>

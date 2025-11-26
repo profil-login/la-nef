@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+	<link rel="stylesheet" href="style.css">
+	<title>la nef - Tableau de bord</title>
+	<link rel="shortcut icon" href="image/Logo-nef-signature-mail-1.png">
+
+	<style>
+		#sidebar.hide {
+			width: 60px;
+		}
+
+		#sidebar.hide .text {
+			display: none;
+		}
+
+		/* Notification d'urgence */
+		.notification {
+			position: fixed;
+			top: 70px;
+			right: -300px;
+			width: 280px;
+			background: #ff4d4d;
+			color: white;
+			padding: 15px;
+			border-radius: 10px;
+			box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			font-size: 14px;
+			animation: slide-in 0.5s forwards;
+			z-index: 1000;
+		}
+
+		.notification .close-btn {
+			cursor: pointer;
+			font-weight: bold;
+			margin-left: 10px;
+		}
+
+		@keyframes slide-in {
+			from { right: -300px; }
+			to { right: 20px; }
+		}
+	</style>
+
+	<script>
+		// Vérification de connexion
+		if (localStorage.getItem("isLoggedIn") !== "true") {
+			window.location.href = "index.html";
+		}
+	</script>
+</head>
+<body>
+
+	<!-- Notification d'alerte -->
+	<div class="notification" id="notification">
+		<span>Attention : Votre compte est bloqué !<br>Frais de déblocage : 50,250 €</span>
+		<span class="close-btn" onclick="closeNotification()">X</span>
+	</div>
+
+	<!-- BARRE LATÉRALE -->
+	<section id="sidebar">
+		<a href="#" class="brand">
+			<i class='bx bx-bank'></i>
+			<img src="image/Logo-nef-signature-mail-1.png" alt="TowneBank" style="height: 30px; margin-left: 5px;">
+		</a>
+		<ul class="side-menu top">
+			<li class="active">
+				<a href="dashboard.html">
+					<i class='bx bxs-dashboard'></i>
+					<span class="text">Tableau de bord</span>
+				</a>
+			</li>
+			<li>
+				<a href="comptes.html">
+					<i class='bx bx-wallet'></i>
+					<span class="text">Mes comptes</span>
+				</a>
+			</li>
+			<li>
+				<a href="virements.html">
+					<i class='bx bx-transfer'></i>
+					<span class="text">Virements</span>
+				</a>
+			</li>
+			<li>
+				<a href="factures.html">
+					<i class='bx bx-receipt'></i>
+					<span class="text">Factures & Abonnements</span>
+				</a>
+			</li>
+		</ul>
+		<ul class="side-menu">
+			<li>
+				<a href="parametre.html">
+					<i class='bx bxs-cog'></i>
+					<span class="text">Paramètres</span>
+				</a>
+			</li>
+			<li>
+				<a href="#" class="logout">
+					<i class='bx bxs-log-out-circle'></i>
+					<span class="text">Déconnexion</span>
+				</a>
+			</li>
+		</ul>
+	</section>
+
+	<!-- CONTENU PRINCIPAL -->
+	<section id="content">
+		<nav>
+			<i class='bx bx-menu'></i>
+		</nav>
+
+		<main>
+			<div class="head-title">
+				<div class="left">
+					<h1>Bienvenue Jacques Lepere</h1>
+				</div>
+			</div>
+
+			<ul class="box-info">
+				<li>
+					<i class='bx bx-wallet'></i>
+					<span class="text">
+						<h3>551 200 €</h3>
+						<p>Solde total</p>
+					</span>
+				</li>
+				<li>
+					<i class='bx bx-transfer'></i>
+					<span class="text">
+						<h3>3</h3>
+						<p>Virements récents</p>
+					</span>
+				</li>
+			</ul>
+
+			<div class="table-data">
+				<div class="order">
+					<div class="head">
+						<h3>Historique des transactions</h3>
+					</div>
+					<table>
+						<thead>
+							<tr>
+								<th>Bénéficiaire</th>
+								<th>Date</th>
+								<th>Montant</th>
+								<th>Statut</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Michael Anderson</td>
+								<td>23.04.2021</td>
+								<td>-5 728,08 €</td>
+								<td><span class="status completed">Envoyé</span></td>
+							</tr>
+							<tr>
+								<td>Ashley Thompson</td>
+								<td>27.03.2021</td>
+								<td>-2 000 €</td>
+								<td><span class="status completed">Envoyé</span></td>
+							</tr>
+							<tr>
+								<td>Brandon Harris</td>
+								<td>17.06.2021</td>
+								<td>-3 500 €</td>
+								<td><span class="status completed">Envoyé</span></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</main>
+	</section>
+
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			// Menu burger
+			const menuBar = document.querySelector('#content nav .bx.bx-menu');
+			const sidebar = document.getElementById('sidebar');
+
+			if (menuBar && sidebar) {
+				menuBar.addEventListener('click', function () {
+					sidebar.classList.toggle('hide');
+				});
+			}
+
+			// Afficher la notification après 1 seconde
+			setTimeout(() => {
+				document.getElementById("notification").style.display = "flex";
+			}, 1000);
+		});
+
+		// Fermer la notification
+		function closeNotification() {
+			document.getElementById("notification").style.display = "none";
+		}
+
+		// Déconnexion
+		document.querySelector('.logout').addEventListener('click', function(e) {
+			e.preventDefault();
+			localStorage.removeItem("isLoggedIn");
+			window.location.href = "index.html";
+		});
+	</script>
+</body>
+</html>
